@@ -376,12 +376,10 @@ function MuyeLib:addTab(name)
                 tweenService:Create(t.indicator,
                     TweenInfo.new(0.25, Enum.EasingStyle.Back, Enum.EasingDirection.In),
                     {Size = UDim2.fromOffset(P(0), P(2))}):Play()
-                local grad = t.btn:FindFirstChildOfClass("UIGradient")
-                if grad then
-                    tweenService:Create(grad,
-                        TweenInfo.new(0.2, Enum.EasingStyle.Quint, Enum.EasingDirection.Out),
-                        {Transparency = NumberSequence.new(1)}):Play()
-                end
+local grad = t.btn:FindFirstChildOfClass("UIGradient")
+if grad then
+    grad.Transparency = NumberSequence.new(1)
+end
                 t.content.Visible = false
             end
         end
@@ -416,15 +414,13 @@ function MuyeLib:addTab(name)
             TweenInfo.new(instant and 0 or 0.35, Enum.EasingStyle.Back, Enum.EasingDirection.Out),
             {Size = UDim2.fromOffset(P(40), P(2))}):Play()
 
-        local grad = tabBtn:FindFirstChildOfClass("UIGradient")
-        if grad then
-            tweenService:Create(grad,
-                TweenInfo.new(instant and 0 or 0.2, Enum.EasingStyle.Quint, Enum.EasingDirection.Out),
-                {Transparency = NumberSequence.new({
-                    NumberSequenceKeypoint.new(0, 0.9),
-                    NumberSequenceKeypoint.new(1, 0.97),
-                })}):Play()
-        end
+local grad = tabBtn:FindFirstChildOfClass("UIGradient")
+if grad then
+    grad.Transparency = NumberSequence.new({
+        NumberSequenceKeypoint.new(0, 0.9),
+        NumberSequenceKeypoint.new(1, 0.97),
+    })
+end
     end
 
     tabBtn.MouseButton1Click:Connect(function()
