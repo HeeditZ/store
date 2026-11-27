@@ -25,26 +25,36 @@ local C = {
 -- ─── Glass ───────────────────────────────────────────────────────────────────
 local function applyGlass(frame, radius)
     radius = radius or 14
-    local bg = Instance.new("UIGradient")
-    bg.Color = ColorSequence.new({
-        ColorSequenceKeypoint.new(0, Color3.fromRGB(32, 32, 38)),
-        ColorSequenceKeypoint.new(1, Color3.fromRGB(18, 18, 22)),
-    })
-    bg.Rotation = 90
-    bg.Parent = frame
 
+    -- base: slightly lighter than pure black so gradient is visible
+    frame.BackgroundColor3 = Color3.fromRGB(30, 30, 36)
+    frame.BackgroundTransparency = 0
+
+    -- top highlight strip (the actual "glass" look)
+    local highlight = Instance.new("Frame")
+    highlight.Name = "GlassHighlight"
+    highlight.Parent = frame
+    highlight.BackgroundColor3 = Color3.new(1, 1, 1)
+    highlight.BackgroundTransparency = 0.9
+    highlight.BorderSizePixel = 0
+    highlight.Size = UDim2.new(1, 0, 0, P(2))
+    highlight.Position = UDim2.fromOffset(0, 0)
+    highlight.ZIndex = frame.ZIndex + 1
+    Instance.new("UICorner", highlight).CornerRadius = UDim.new(0, P(radius))
+
+    -- rim stroke
     local stroke = Instance.new("UIStroke")
     stroke.ApplyStrokeMode = Enum.ApplyStrokeMode.Border
     stroke.Color = Color3.new(1, 1, 1)
     stroke.Thickness = 1
-    stroke.Transparency = 0.82
+    stroke.Transparency = 0.75
     stroke.Parent = frame
 
     local rimGrad = Instance.new("UIGradient")
     rimGrad.Transparency = NumberSequence.new({
-        NumberSequenceKeypoint.new(0,   0.78),
-        NumberSequenceKeypoint.new(0.4, 0.92),
-        NumberSequenceKeypoint.new(1.0, 0.97),
+        NumberSequenceKeypoint.new(0,   0.6),
+        NumberSequenceKeypoint.new(0.5, 0.88),
+        NumberSequenceKeypoint.new(1.0, 0.96),
     })
     rimGrad.Rotation = 90
     rimGrad.Parent = stroke
@@ -52,6 +62,7 @@ local function applyGlass(frame, radius)
     local corner = Instance.new("UICorner")
     corner.CornerRadius = UDim.new(0, P(radius))
     corner.Parent = frame
+
     return frame
 end
 
