@@ -317,10 +317,6 @@ function MuyeLib:addTab(name)
     tabBtn.LayoutOrder = #self._tabs + 1
 
     applyGlass(tabBtn, 10)
-    tabBtn.BackgroundTransparency = 0.3
-    tabBtn:FindFirstChildOfClass("UIGradient").Transparency =
-        NumberSequence.new(1) -- starts transparent, lights up when active
-
     -- Tab label
     local tabLbl = Instance.new("TextLabel")
     tabLbl.Parent = tabBtn
