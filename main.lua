@@ -144,6 +144,7 @@ function MuyeLib.new(title)
     panel.Position = UDim2.fromOffset(P(60), P(60))
     panel.ZIndex = 50
     applyGlass(panel, 16)
+    panel.BackgroundTransparency = 0.3
 
     -- Drop shadow
     local shadow = Instance.new("ImageLabel")
@@ -305,6 +306,7 @@ function MuyeLib:addTab(name)
     tabBtn.LayoutOrder = #self._tabs + 1
 
     applyGlass(tabBtn, 10)
+    tabBtn.BackgroundTransparency = 0.3
     tabBtn:FindFirstChildOfClass("UIGradient").Transparency =
         NumberSequence.new(1) -- starts transparent, lights up when active
 
@@ -453,6 +455,7 @@ end
         row.ZIndex = 53
         row.LayoutOrder = tabData.rowCount
         applyGlass(row, 10)
+        row.BackgroundTransparency = 0.3
 
         -- left accent flash (animates on click)
         local flash = Instance.new("Frame")
@@ -541,6 +544,7 @@ end
         row.ZIndex = 53
         row.LayoutOrder = tabData.rowCount
         applyGlass(row, 10)
+        row.BackgroundTransparency = 0.3
 
         local lbl = Instance.new("TextLabel")
         lbl.Name = "Label"
